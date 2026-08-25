@@ -15,6 +15,9 @@
 
   <!-- Custom styles for this template -->
   <link href="css/business-frontpage.css" rel="stylesheet">
+
+  <!-- cute layer -->
+  <link href="css/cute.css" rel="stylesheet">
   
   <!-- font -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -84,6 +87,13 @@
 
   <!-- Page Content -->
   <div class="index-container">
+      <!-- cute layer: 오늘의 한마디 (js/cute.js 가 문구를 채운다) -->
+      <div class="today-card" id="todayCard">
+        <div class="today-card__label">🐾 오늘의 한마디</div>
+        <p class="today-card__text" id="todayText">오늘도 좋은 데이터와 함께하세요.</p>
+        <button type="button" class="today-card__roll" id="todayRoll">다시 뽑기 🎲</button>
+      </div>
+
       <h3>Research Topics</h3>
       <hr>
       <div class="row">
@@ -203,6 +213,9 @@
   <!-- Bootstrap core JavaScript -->
   <script src="vendor/jquery/jquery.min.js"></script>
   <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <!-- cute layer -->
+  <script src="js/cute.js"></script>
 
 </body>
 

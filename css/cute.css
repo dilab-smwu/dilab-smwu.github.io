@@ -1,0 +1,390 @@
+/*!
+ * DI Lab - cute layer
+ *
+ * business-frontpage.css 위에 얹는 추가 스타일이다.
+ * 걸어다니는 고양이, 커서 반짝이 효과, 그리고 전체적으로 말랑한 톤 보정.
+ * 이 파일과 js/cute.js 만 빼면 원래 디자인으로 그대로 돌아간다.
+ */
+
+:root {
+  /* 파스텔 보조 색 - 기존 블루 팔레트에 얹는 용도 */
+  --candy-pink:   #FFB7D5;
+  --candy-rose:   #FF8FB8;
+  --candy-lilac:  #C9B6FF;
+  --candy-mint:   #A8E6D3;
+  --candy-lemon:  #FFE08A;
+  --candy-peach:  #FFD3B6;
+
+  /* 고양이 */
+  --cat-cream:  #F7E7D3;
+  --cat-shade:  #E8D2B6;
+  --cat-stripe: #D9BC98;
+  --cat-pink:   #F2A6B8;
+  --cat-dark:   #4A3B32;
+  --cat-ease:   cubic-bezier(.45, .05, .55, .95);
+
+  --sparkle-z: 9998;
+  --cat-z:     9997;
+}
+
+/* ==========================================================================
+   1. 말랑한 톤 보정
+   ========================================================================== */
+body {
+  background:
+    radial-gradient(1100px 520px at 8% -8%,  rgba(255, 183, 213, .16), transparent 62%),
+    radial-gradient(900px 460px at 98% 2%,   rgba(201, 182, 255, .15), transparent 60%),
+    radial-gradient(760px 420px at 50% 100%, rgba(168, 230, 211, .13), transparent 62%),
+    var(--surface);
+  background-attachment: fixed;
+}
+
+/* 섹션 제목 액센트 바를 파스텔 그라데이션으로 */
+.content-container h2::before,
+.content-container h3::before,
+.index-container h3:not(.display-4)::before {
+  background: linear-gradient(180deg, var(--candy-pink), var(--candy-lilac)) !important;
+  width: 5px;
+  border-radius: 5px;
+}
+
+/* 카드가 통통 튀도록 */
+.research .image {
+  border-radius: 20px;
+  border-color: rgba(255, 183, 213, .45);
+}
+.research:hover .image {
+  transform: translateY(-8px) rotate(-1.2deg);
+  border-color: var(--candy-pink);
+  box-shadow: 0 16px 34px rgba(255, 143, 184, .26), 0 4px 10px rgba(6, 43, 71, .07);
+}
+
+.resize-img { border-radius: 20px; }
+.resize-img:hover {
+  transform: translateY(-5px) rotate(1.5deg);
+  box-shadow: 0 16px 34px rgba(201, 182, 255, .3);
+}
+
+.photo img { border-radius: 18px; }
+.photo img:hover {
+  transform: translateY(-5px) scale(1.015) rotate(-.8deg);
+  box-shadow: 0 16px 34px rgba(168, 230, 211, .32);
+}
+
+/* 목록 불릿을 분홍 하트 느낌으로 */
+.content-container ul li::marker { color: var(--candy-rose); }
+
+/* 링크 밑줄을 말랑하게 */
+a:hover, a:focus { text-decoration-thickness: 2px; text-underline-offset: .22em; }
+
+/* 네비 활성 밑줄도 파스텔로 */
+.navbar-light .navbar-nav .nav-link::after {
+  background: linear-gradient(90deg, var(--candy-pink), var(--candy-lilac));
+  height: 3px;
+}
+
+/* 히어로 제목 아래 강조선 */
+.jumbotron-fluid .display-4::after {
+  background: linear-gradient(90deg, var(--candy-pink), var(--candy-lemon), var(--candy-mint));
+  width: 92px;
+}
+
+/* 푸터 위쪽 테두리 */
+footer.bg-dark {
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, var(--candy-pink), var(--candy-lilac), var(--candy-mint)) 1;
+}
+
+/* ==========================================================================
+   2. 커서 반짝이
+   ========================================================================== */
+.sparkle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--sparkle-z);
+  pointer-events: none;
+  will-change: transform, opacity;
+  /* 4방향 별 모양 */
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%,
+                     50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  animation: sparkle-pop var(--life, 700ms) cubic-bezier(.22, .61, .36, 1) forwards;
+}
+
+@keyframes sparkle-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2) rotate(0deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 14px)))
+               scale(.15) rotate(170deg);
+  }
+}
+
+/* ==========================================================================
+   3. 걸어다니는 고양이
+   ========================================================================== */
+.dilab-cat {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: var(--cat-z);
+  width: 116px;
+  pointer-events: none;   /* 페이지 클릭을 가리지 않게 */
+  will-change: transform;
+  transform: translateX(-200px);
+}
+
+.dilab-cat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: auto;   /* 고양이 자신은 클릭 가능 */
+  cursor: pointer;
+  filter: drop-shadow(0 5px 7px rgba(6, 43, 71, .17));
+}
+
+/* 방향 전환 - scaleX 가 0 을 지나며 몸을 홱 돌리는 모양이 된다.
+   너무 느리면 납작해 보이는 구간이 길어져서 짧게 잡았다. */
+.dilab-cat .cat-flip {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform .2s var(--cat-ease);
+}
+.dilab-cat.is-facing-left .cat-flip { transform: scaleX(-1); }
+
+/* --- 다리 --- */
+.dilab-cat .cat-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 6%;
+}
+
+.dilab-cat.is-walking .cat-leg {
+  animation: cat-leg-swing .44s var(--cat-ease) infinite;
+}
+/* 대각선 보행 - 앞왼발과 뒤오른발이 같은 위상 */
+.dilab-cat.is-walking .cat-leg--fl,
+.dilab-cat.is-walking .cat-leg--br { animation-delay: -.22s; }
+
+@keyframes cat-leg-swing {
+  0%, 100% { transform: rotate(20deg); }
+  50%      { transform: rotate(-20deg); }
+}
+
+/* 걸을 때 몸이 살짝 위아래로 */
+.dilab-cat.is-walking .cat-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cat-bob .22s var(--cat-ease) infinite;
+}
+@keyframes cat-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.6px); }
+}
+
+/* --- 앉아 있을 때 --- */
+.dilab-cat.is-sitting .cat-leg--fl,
+.dilab-cat.is-sitting .cat-leg--fr { transform: rotate(0deg); }
+.dilab-cat.is-sitting .cat-leg--bl,
+.dilab-cat.is-sitting .cat-leg--br { transform: rotate(-58deg) translateY(2px); }
+
+/* --- 꼬리 --- */
+/* 꼬리가 몸통에 붙는 지점(패스의 오른쪽 아래 끝)을 회전축으로 삼는다 */
+.dilab-cat .cat-tail {
+  transform-box: fill-box;
+  transform-origin: 98% 98%;
+  animation: cat-tail-sway 2.1s ease-in-out infinite;
+}
+.dilab-cat.is-sitting .cat-tail { animation-duration: 3.4s; }
+
+@keyframes cat-tail-sway {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(13deg); }
+}
+
+/* --- 눈 깜빡임 --- */
+.dilab-cat .cat-eye {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: cat-blink 5.2s ease-in-out infinite;
+}
+@keyframes cat-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(.12); }
+}
+
+/* --- 클릭했을 때 폴짝 --- */
+.dilab-cat.is-hopping { animation: cat-hop .58s var(--cat-ease); }
+@keyframes cat-hop {
+  0%, 100% { margin-bottom: 0; }
+  35%      { margin-bottom: 42px; }
+  55%      { margin-bottom: 30px; }
+}
+
+/* --- 말풍선 --- */
+.cat-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  transform: translateX(-50%) translateY(6px);
+  padding: .34rem .7rem;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid var(--candy-pink);
+  color: var(--ink-800);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  /* 오늘의 한마디처럼 긴 문장도 들어오므로 줄바꿈을 허용한다 */
+  width: max-content;
+  max-width: 230px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(255, 143, 184, .3);
+  transition: opacity .22s var(--cat-ease), transform .22s var(--cat-ease);
+}
+.cat-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-right: 2px solid var(--candy-pink);
+  border-bottom: 2px solid var(--candy-pink);
+  transform: translateX(-50%) rotate(45deg);
+}
+.cat-bubble.is-shown {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   4. 효과 켜기/끄기 버튼
+   ========================================================================== */
+.cute-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--candy-pink);
+  background: #fff;
+  color: var(--ink-700);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(255, 143, 184, .3);
+  transition: transform .2s var(--cat-ease), box-shadow .2s var(--cat-ease);
+}
+.cute-toggle:hover {
+  transform: scale(1.09) rotate(9deg);
+  box-shadow: 0 8px 22px rgba(255, 143, 184, .42);
+}
+.cute-toggle[aria-pressed="false"] {
+  border-color: var(--ink-300);
+  box-shadow: 0 4px 12px rgba(6, 43, 71, .12);
+  filter: grayscale(1);
+  opacity: .72;
+}
+
+@media (max-width: 575.98px) {
+  .cute-toggle { right: 12px; bottom: 12px; width: 42px; height: 42px; }
+  .dilab-cat { width: 88px; }
+}
+
+/* ==========================================================================
+   5. 오늘의 한마디 카드
+   효과 토글과 무관하게 항상 보인다. (효과가 아니라 내용이므로)
+   ========================================================================== */
+.today-card {
+  position: relative;
+  max-width: 640px;
+  margin: 0 0 2.75rem;
+  padding: 1.15rem 1.4rem 1.25rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 2px solid transparent;
+  background-image:
+    linear-gradient(#fff, #fff),
+    linear-gradient(115deg, var(--candy-pink), var(--candy-lilac), var(--candy-mint));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 8px 24px rgba(255, 143, 184, .16), 0 2px 6px rgba(6, 43, 71, .05);
+}
+
+.today-card__label {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--candy-rose);
+  margin-bottom: .4rem;
+}
+
+.today-card__text {
+  margin: 0 0 .85rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--ink-800);
+  min-height: 1.6em;
+}
+
+/* 새로 뽑을 때 살짝 튀어오르는 효과 */
+.today-card__text.is-rolling { animation: today-pop .42s var(--cat-ease); }
+@keyframes today-pop {
+  0%   { opacity: 0; transform: translateY(7px) scale(.97); }
+  60%  { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+
+.today-card__roll {
+  border: 2px solid var(--candy-pink);
+  background: #fff;
+  color: var(--ink-700);
+  font-family: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: .3rem .9rem;
+  cursor: pointer;
+  transition: transform .18s var(--cat-ease), background-color .18s var(--cat-ease),
+              color .18s var(--cat-ease);
+}
+.today-card__roll:hover {
+  background: var(--candy-pink);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.today-card__roll:active { transform: translateY(0) scale(.97); }
+
+@media (max-width: 575.98px) {
+  .today-card { padding: 1rem 1.1rem 1.1rem; border-radius: 16px; }
+  .today-card__text { font-size: 1rem; }
+}
+
+/* ==========================================================================
+   6. 모션 최소화 설정 존중
+   설정이 켜져 있으면 js/cute.js 가 효과를 아예 시작하지 않지만,
+   혹시 모르니 CSS 쪽에서도 애니메이션을 멈춘다.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .dilab-cat,
+  .dilab-cat * ,
+  .sparkle {
+    animation: none !important;
+    transition: none !important;
+  }
+  .sparkle { display: none !important; }
+}
