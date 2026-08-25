@@ -54,7 +54,7 @@ $(function() {
             $("#photoGallery").append(`
                 <div class="col-12">
                     <div class="photo">
-                        <h3>&#9632; ${photo.title}</h3>
+                        <h3>${photo.title}</h3>
                         <ul>
                             ${date}
                             ${images}

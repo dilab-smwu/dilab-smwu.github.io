@@ -2,46 +2,397 @@
  * Start Bootstrap - Busines Frontpage (https://startbootstrap.com/template-overviews/business-frontpage)
  * Copyright 2013-2019 Start Bootstrap
  * Licensed under MIT (https://github.com/BlackrockDigital/startbootstrap-business-frontpage/blob/master/LICENSE)
+ *
+ * DI Lab 커스터마이징: Pretendard 타이포그래피 + 로고 기반 블루 팔레트
  */
+
+/* ==========================================================================
+   1. 디자인 토큰
+   색상은 logo.png에서 추출한 두 색을 기준으로 잡았다.
+   --brand-600(#00629B)이 로고의 진한 파랑, --brand-100(#D1E7FF)이 연하늘.
+   ========================================================================== */
+:root {
+  /* 브랜드 블루 스케일 (남색 -> 하늘색) */
+  --brand-900: #062B47;
+  --brand-800: #083D63;
+  --brand-700: #004F80;
+  --brand-600: #00629B;   /* 로고 메인 */
+  --brand-500: #1B7FBD;
+  --brand-400: #4A9FD8;
+  --brand-300: #86C1E9;
+  --brand-200: #B8DCF5;
+  --brand-100: #D1E7FF;   /* 로고 서브 */
+  --brand-50:  #EFF7FE;
+
+  /* 중성색 - 순검정 대신 푸른기 도는 charcoal */
+  --ink-900: #101E2B;
+  --ink-800: #1E2F3F;
+  --ink-700: #374A5C;
+  --ink-600: #52657A;
+  --ink-500: #6E8093;
+  --ink-300: #BDC9D4;
+
+  --line:      #E1E9F0;
+  --line-soft: #EDF3F8;
+  --surface:     #FFFFFF;
+  --surface-alt: #F6FAFD;
+
+  /* 타이포그래피 */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+               system-ui, "Segoe UI", Roboto, "Apple SD Gothic Neo",
+               "Noto Sans KR", "Malgun Gothic", sans-serif;
+
+  /* 형태 / 그림자 */
+  --radius:    14px;
+  --radius-sm: 9px;
+  --shadow-sm: 0 1px 2px rgba(6, 43, 71, .06), 0 1px 3px rgba(6, 43, 71, .05);
+  --shadow-md: 0 4px 14px rgba(6, 43, 71, .09), 0 2px 4px rgba(6, 43, 71, .04);
+  --shadow-lg: 0 14px 32px rgba(6, 43, 71, .13), 0 4px 10px rgba(6, 43, 71, .06);
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  --nav-h: 88px;
+}
+
+/* ==========================================================================
+   2. 기본 타이포그래피
+   ========================================================================== */
 body {
-  padding-top: 76px;
-  font-family: 'Nanum Gothic', sans-serif, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  padding-top: var(--nav-h);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-800);
+  background-color: var(--surface);
   width: 100%;
+  height: 100%;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;   /* 한글 단어 중간에서 줄바꿈되지 않게 */
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+
+p { color: var(--ink-700); }
+strong, b { font-weight: 700; color: var(--ink-900); }
+
+a {
+  color: var(--brand-600);
+  text-decoration: none;
+  transition: color .18s var(--ease);
+}
+a:hover, a:focus {
+  color: var(--brand-800);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1rem 0 1.75rem;
+}
+
+::selection { background: var(--brand-100); color: var(--brand-900); }
+
+/* 키보드 포커스 링 - 접근성 */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   3. 내비게이션 바
+   .bg-light / .bg-dark 는 부트스트랩이 !important 로 선언하므로
+   여기서도 !important 로 덮어야 한다.
+   ========================================================================== */
+.navbar.bg-light {
+  background-color: rgba(255, 255, 255, .92) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 3px rgba(6, 43, 71, .04);
+  padding-top: .5rem;
+  padding-bottom: .5rem;
+}
+
+.navbar-brand { padding: 0; margin-right: 1.5rem; }
+
+.navbar-brand img {
+  width: 232px !important;   /* HTML 인라인 width:273px 를 덮음 */
+  height: auto;
+  transition: opacity .18s var(--ease);
+}
+.navbar-brand:hover img { opacity: .82; }
+
+.navbar-light .navbar-nav .nav-link {
+  position: relative;
+  color: var(--ink-600);
+  font-weight: 600;
+  font-size: .95rem;
+  letter-spacing: -.015em;
+  padding: .5rem .95rem;
+  transition: color .18s var(--ease);
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus { color: var(--brand-600); }
+
+/* 활성 메뉴 밑줄 액센트 */
+.navbar-light .navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: .95rem;
+  right: .95rem;
+  bottom: .1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-600);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .22s var(--ease);
+}
+.navbar-light .navbar-nav .nav-link:hover::after { transform: scaleX(.55); }
+
+.navbar-light .navbar-nav .nav-item.active .nav-link {
+  color: var(--brand-700);
+  font-weight: 700;
+}
+.navbar-light .navbar-nav .nav-item.active .nav-link::after { transform: scaleX(1); }
+
+.navbar-toggler {
+  border-color: var(--line);
+  border-radius: var(--radius-sm);
+  padding: .4rem .6rem;
+}
+
+/* ==========================================================================
+   4. 히어로 (jumbotron)
+   ========================================================================== */
+.jumbotron-fluid {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 3.5rem;
+  /* 인라인 background-image 는 그대로 두고 표시 방식만 보정 */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+
+/* 배너 위 남색 그라데이션 - 글자 가독성 확보 */
+.jumbotron-fluid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background:
+    linear-gradient(105deg,
+      rgba(6, 43, 71, .88) 0%,
+      rgba(0, 79, 128, .68) 45%,
+      rgba(0, 98, 155, .38) 100%);
+}
+
+.jumbotron-fluid > .index-container {
+  position: relative;
+  z-index: 1;
+}
+
+.jumbotron-fluid .display-4,
+.jumbotron-fluid .h3,
+.jumbotron h3 {
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.035em;
+  margin-bottom: 1.1rem;
+  text-shadow: 0 2px 20px rgba(6, 43, 71, .35);
+}
+
+/* 제목 아래 하늘색 강조선 */
+.jumbotron-fluid .display-4::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 4px;
+  margin-top: 1.1rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brand-100), var(--brand-300));
+}
+
+.jumbotron-fluid .lead,
+.jumbotron lead {
+  color: rgba(255, 255, 255, .93);
+  font-size: 1.06rem;
+  font-weight: 400;
+  line-height: 1.75;
+  max-width: 62ch;
+  text-shadow: 0 1px 12px rgba(6, 43, 71, .3);
+}
+
+/* 진입 시 부드럽게 떠오르는 효과 */
+.jumbotron-fluid .display-4,
+.jumbotron-fluid .lead {
+  animation: rise .7s var(--ease) both;
+}
+.jumbotron-fluid .lead { animation-delay: .12s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   5. 섹션 제목
+   기존 HTML의 네모 마커(&#9632;)를 CSS 액센트 바로 대체했다.
+   ========================================================================== */
+/* 히어로 제목(.display-4)은 자체 강조선이 있으므로 제외한다 */
+.content-container h2,
+.content-container h3,
+.index-container h3:not(.display-4) {
+  position: relative;
+  padding-left: 1rem;
+  margin-top: 2.25rem;
+  margin-bottom: .9rem;
+  font-size: 1.45rem;
+  color: var(--brand-800);
+}
+
+.content-container h2::before,
+.content-container h3::before,
+.index-container h3:not(.display-4)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .28em;
+  bottom: .28em;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--brand-500), var(--brand-700));
+}
+
+.content-container h2 { font-size: 1.6rem; }
+
+h5, .h5 {
+  padding-top: 10px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--brand-600);
+  letter-spacing: -.02em;
+}
+
+/* ==========================================================================
+   6. 레이아웃 컨테이너
+   ========================================================================== */
+.index-container {
+  width: 100%;
+  max-width: 1240px;
+  padding-left: 30px;
+  padding-right: 30px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.content-container {
+  width: 100%;
+  max-width: 1240px;
+  padding-top: 10px;
+  padding-bottom: 28px;
+  padding-right: 24px;
+  padding-left: 24px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1240px;
+  padding-right: 24px;
+  padding-left: 30px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   7. 연구 분야 카드 (메인)
+   ========================================================================== */
+.research {
+  padding-top: 15px;
   height: 100%;
 }
 
-.jumbotron-fluid .h3, .jumbotron h3 {
-    font-size: 2.5rem;
-    color:white;
+.research .image {
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .28s var(--ease), transform .28s var(--ease),
+              border-color .28s var(--ease);
 }
 
-.jumbotron-fluid .lead, .jumbotron lead {
-    color:white;
+.research:hover .image {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--brand-200);
 }
 
-.research {
-    padding-top: 15px;
-}
+.research .image img { transition: transform .45s var(--ease); }
+.research:hover .image img { transform: scale(1.06); }
 
-.explain {
-    text-align: center;
-}
+.explain { text-align: center; }
+.explain h5 a { color: var(--brand-600); }
+.research:hover .explain h5 a { color: var(--brand-800); }
 
+/* ==========================================================================
+   8. 이미지 유틸리티 (원본 클래스 유지)
+   ========================================================================== */
 .center-block {
-    display: block;
-    padding-right: 0px;
-    padding-left: 0px;
-    margin-left: auto;
-    margin-right: auto;
+  display: block;
+  padding-right: 0;
+  padding-left: 0;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.img-responsive, .thumbnail > img, .thumbnail a > img, .carousel-inner > .item > img, .carousel-inner > .item > a > img {
-    display: block;
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    max-height: 100%;
+.img-responsive,
+.thumbnail > img,
+.thumbnail a > img,
+.carousel-inner > .item > img,
+.carousel-inner > .item > a > img {
+  display: block;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  max-height: 100%;
+}
 
+/* 멤버 프로필 사진 */
+.resize-img {
+  width: 180px;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.resize-img:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
 .image-container {
@@ -52,54 +403,168 @@ body {
   padding: 10px;
 }
 
-.resize-img {
-    width: 180px;
-    height: auto;
-    display: block;
-    margin: auto;
+/* ==========================================================================
+   9. 표 (멤버 정보)
+   .fixed-table 은 HTML에는 있었지만 정의가 없던 클래스라 여기서 채웠다.
+   (HTML의 talbe-sm 은 table-sm 오타라 원래부터 동작하지 않는다)
+   ========================================================================== */
+.row.align-items-center {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.row.align-items-center:last-of-type { border-bottom: 0; }
+
+.table.fixed-table {
+  margin-bottom: 0;
+  color: var(--ink-800);
+}
+
+.table.fixed-table td {
+  padding: .42rem .75rem;
+  border: 0;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+/* 라벨 열 (이름 / 과정 / 연구분야 / Email ...) */
+.table.fixed-table td:first-child {
+  width: 116px;
+  white-space: nowrap;
+  color: var(--ink-500);
+  font-size: .88rem;
+}
+.table.fixed-table td:first-child b {
+  font-weight: 600;
+  color: var(--ink-500);
 }
 
 .table td a {
   word-wrap: break-word;
-    white-space: normal;
-    display: inline-block;
-    max-width: 100%;
+  white-space: normal;
+  display: inline-block;
+  max-width: 100%;
 }
 
+/* ==========================================================================
+   10. 목록형 콘텐츠 (논문 / 프로젝트 / 활동)
+   ========================================================================== */
+.content-container ul { padding-left: 1.15rem; }
+
+.content-container ul li {
+  margin-bottom: .7rem;
+  color: var(--ink-700);
+  line-height: 1.72;
+}
+.content-container ul li::marker { color: var(--brand-300); }
+
+.content-container > ul > li { padding-left: .2rem; }
+
+.content-container p { margin-bottom: .9rem; }
+
+/* ==========================================================================
+   11. 사진 갤러리 / 페이지네이션
+   ========================================================================== */
 .photo img {
   width: 100%;
   height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.photo img:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
-h5, .h5 {
-  padding-top: 10px;
-  font-size: 1.1rem;
-  text-align: center;
-  color: #00629b;
+.pagination { margin-top: 2rem; }
+
+.pagination .page-link {
+  color: var(--brand-600);
+  border-color: var(--line);
+  font-weight: 600;
+  transition: background-color .18s var(--ease), color .18s var(--ease);
+}
+.pagination .page-link:hover {
+  background-color: var(--brand-50);
+  border-color: var(--brand-200);
+  color: var(--brand-800);
+}
+.pagination .page-item.active .page-link {
+  background-color: var(--brand-600);
+  border-color: var(--brand-600);
+  color: #fff;
 }
 
-.index-container {
-  width: 100%;
-  padding-left: 30px;
-  padding-right: 30px;
-  margin-right: auto;
-  margin-left: auto;
+/* ==========================================================================
+   12. 푸터
+   ========================================================================== */
+footer.bg-dark {
+  background: linear-gradient(160deg, var(--brand-900) 0%, #04223A 55%, #061C30 100%) !important;
+  border-top: 3px solid var(--brand-600);
+  margin-top: 4rem;
 }
 
-.content-container {
-  width: 100%;
-  padding-top: 10px;
-  padding-bottom: 20px;
-  padding-right: 20px;
-  padding-left: 20px;
-  margin-right: auto;
-  margin-left: auto;
+.footer-container,
+.footer-container p {
+  color: var(--brand-100) !important;
+  font-size: .9rem;
+  line-height: 1.8;
 }
 
-.footer-container {
-  width: 100%;
-  padding-right: 20px;
-  padding-left: 30px;
-  margin-right: auto;
-  margin-left: auto;
+/* 저작권 줄만 조금 더 흐리게 */
+.footer-container p:first-child {
+  color: rgba(209, 231, 255, .62) !important;
+  font-size: .84rem;
+  letter-spacing: .01em;
+  margin-bottom: 1.1rem;
+}
+
+.footer-container a { color: var(--brand-200); }
+.footer-container a:hover { color: #fff; }
+
+/* ==========================================================================
+   13. 반응형
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  :root { --nav-h: 78px; }
+
+  .navbar-brand img { width: 196px !important; }
+
+  .navbar-light .navbar-nav .nav-link {
+    padding: .55rem .35rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  /* 세로로 펼쳐진 모바일 메뉴에서는 밑줄 액센트를 쓰지 않는다 */
+  .navbar-light .navbar-nav .nav-link::after { display: none; }
+
+  .jumbotron-fluid { height: 420px !important; }
+}
+
+@media (max-width: 575.98px) {
+  .navbar-brand img { width: 168px !important; }
+
+  .jumbotron-fluid { height: 380px !important; }
+  .jumbotron-fluid .lead { font-size: .98rem; }
+
+  .index-container,
+  .content-container { padding-left: 18px; padding-right: 18px; }
+
+  /* 좁은 화면에서는 라벨 열 고정폭을 줄인다 */
+  .table.fixed-table td:first-child { width: 88px; font-size: .82rem; }
+
+  .resize-img { width: 150px; }
+}
+
+/* ==========================================================================
+   14. 접근성 - 모션 최소화 설정 존중
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
 }
