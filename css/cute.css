@@ -242,7 +242,7 @@ footer.bg-dark {
   font-size: .8rem;
   font-weight: 700;
   line-height: 1.5;
-  /* 오늘의 한마디처럼 긴 문장도 들어오므로 줄바꿈을 허용한다 */
+  /* 연구실 문구처럼 긴 문장도 들어오므로 줄바꿈을 허용한다 */
   width: max-content;
   max-width: 230px;
   text-align: center;
@@ -305,77 +305,7 @@ footer.bg-dark {
 }
 
 /* ==========================================================================
-   5. 오늘의 한마디 카드
-   효과 토글과 무관하게 항상 보인다. (효과가 아니라 내용이므로)
-   ========================================================================== */
-.today-card {
-  position: relative;
-  max-width: 640px;
-  margin: 0 0 2.75rem;
-  padding: 1.15rem 1.4rem 1.25rem;
-  border-radius: 20px;
-  background: #fff;
-  border: 2px solid transparent;
-  background-image:
-    linear-gradient(#fff, #fff),
-    linear-gradient(115deg, var(--candy-pink), var(--candy-lilac), var(--candy-mint));
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  box-shadow: 0 8px 24px rgba(255, 143, 184, .16), 0 2px 6px rgba(6, 43, 71, .05);
-}
-
-.today-card__label {
-  font-size: .78rem;
-  font-weight: 800;
-  letter-spacing: .02em;
-  color: var(--candy-rose);
-  margin-bottom: .4rem;
-}
-
-.today-card__text {
-  margin: 0 0 .85rem;
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.6;
-  color: var(--ink-800);
-  min-height: 1.6em;
-}
-
-/* 새로 뽑을 때 살짝 튀어오르는 효과 */
-.today-card__text.is-rolling { animation: today-pop .42s var(--cat-ease); }
-@keyframes today-pop {
-  0%   { opacity: 0; transform: translateY(7px) scale(.97); }
-  60%  { opacity: 1; transform: translateY(-2px) scale(1.01); }
-  100% { opacity: 1; transform: none; }
-}
-
-.today-card__roll {
-  border: 2px solid var(--candy-pink);
-  background: #fff;
-  color: var(--ink-700);
-  font-family: inherit;
-  font-size: .84rem;
-  font-weight: 700;
-  border-radius: 999px;
-  padding: .3rem .9rem;
-  cursor: pointer;
-  transition: transform .18s var(--cat-ease), background-color .18s var(--cat-ease),
-              color .18s var(--cat-ease);
-}
-.today-card__roll:hover {
-  background: var(--candy-pink);
-  color: #fff;
-  transform: translateY(-2px);
-}
-.today-card__roll:active { transform: translateY(0) scale(.97); }
-
-@media (max-width: 575.98px) {
-  .today-card { padding: 1rem 1.1rem 1.1rem; border-radius: 16px; }
-  .today-card__text { font-size: 1rem; }
-}
-
-/* ==========================================================================
-   6. 모션 최소화 설정 존중
+   5. 모션 최소화 설정 존중
    설정이 켜져 있으면 js/cute.js 가 효과를 아예 시작하지 않지만,
    혹시 모르니 CSS 쪽에서도 애니메이션을 멈춘다.
    ========================================================================== */

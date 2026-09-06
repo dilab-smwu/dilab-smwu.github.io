@@ -241,9 +241,9 @@
     }
 
     function onClick() {
-      // 가끔은 짧은 인사 대신 오늘의 한마디를 들려준다
+      // 가끔은 짧은 인사 대신 연구실 문구를 들려준다
       var line = (Math.random() < 0.35)
-        ? Fortune.pick()
+        ? Lines.pick()
         : GREETINGS[(Math.random() * GREETINGS.length) | 0];
       say(line);
       el.classList.remove('is-hopping');
@@ -302,13 +302,12 @@
   })();
 
   /* ======================================================================
-     오늘의 한마디
+     고양이가 들려주는 문구
 
      연구실 연구 분야(데이터 마이닝, AI+DB, DB 시스템, 빅데이터, 데이터 스트림)에서
-     따온 문구들이다. 날짜를 씨앗으로 골라서 같은 날에는 누가 봐도 같은 문구가
-     나오고, 버튼을 누르면 무작위로 다시 뽑는다.
+     따온 문구들이다. 고양이를 클릭했을 때 짧은 인사 대신 가끔 이쪽이 나온다.
      ====================================================================== */
-  var Fortune = (function () {
+  var Lines = (function () {
     var MESSAGES = [
       '오늘은 지식 그래프를 공부하기 좋은 날이에요 🕸️',
       '당신의 손실 함수는 오늘 잘 수렴할 거예요 📉',
@@ -340,47 +339,17 @@
       '궁금한 건 언제든 물어보세요. 질문은 많이 할수록 이득이에요 🙋'
     ];
 
-    var textEl = null;
-    var current = -1;
-
-    /* 날짜를 정수로 만든 뒤 섞어서 쓴다.
-       그냥 나머지만 쓰면 하루 지날 때마다 바로 옆 문구가 나온다. */
-    function todayIndex() {
-      var d = new Date();
-      var key = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
-      var h = (key * 2654435761) % 4294967296;
-      return h % MESSAGES.length;
-    }
-
-    function show(i, animate) {
-      current = i;
-      textEl.textContent = MESSAGES[i];
-      if (!animate) return;
-      textEl.classList.remove('is-rolling');
-      void textEl.offsetWidth;          // 애니메이션 재시작
-      textEl.classList.add('is-rolling');
-    }
-
-    function roll() {
-      var i = current;
-      // 방금 본 문구가 또 나오지 않게 한다
-      while (i === current && MESSAGES.length > 1) {
-        i = (Math.random() * MESSAGES.length) | 0;
-      }
-      show(i, true);
-    }
+    var last = -1;
 
     return {
-      /* 고양이 말풍선도 같은 문구를 쓴다 */
+      /* 방금 나온 문구가 연달아 또 나오지 않게 한다 */
       pick: function () {
-        return MESSAGES[(Math.random() * MESSAGES.length) | 0];
-      },
-      start: function () {
-        textEl = document.getElementById('todayText');
-        var btn = document.getElementById('todayRoll');
-        if (!textEl) return;           // 이 카드가 없는 페이지에서는 아무것도 안 한다
-        show(todayIndex(), false);
-        if (btn) btn.addEventListener('click', roll);
+        var i = last;
+        while (i === last && MESSAGES.length > 1) {
+          i = (Math.random() * MESSAGES.length) | 0;
+        }
+        last = i;
+        return MESSAGES[i];
       }
     };
   })();
@@ -389,8 +358,6 @@
      켜기 / 끄기 버튼
      ====================================================================== */
   function init() {
-    Fortune.start();
-
     var on = readPref();
 
     var btn = document.createElement('button');
